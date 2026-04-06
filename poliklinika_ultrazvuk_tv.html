@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="hr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poliklinika Petrović i Vukosav</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 18px 45px rgba(15, 23, 42, 0.10)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #eaf1f8;
+        font-family: Inter, system-ui, sans-serif;
+      }
+
+      #viewport {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(59, 130, 246, 0.15),
+            transparent 28%
+          ),
+          linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+      }
+
+      #stage {
+        width: 1920px;
+        height: 1080px;
+        transform-origin: top left;
+        position: absolute;
+        left: 0;
+        top: 0;
+      }
+
+      .page {
+        display: none;
+      }
+
+      .page.active {
+        display: flex;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="viewport">
+      <div id="stage" class="px-8 py-6">
+        <div class="flex h-full flex-col gap-5">
+          <header
+            class="rounded-[30px] border border-white/80 bg-white/92 px-10 py-7 shadow-soft"
+          >
+            <div class="flex items-start justify-between gap-8">
+              <div>
+                <h2
+                  class="text-[52px] font-semibold leading-none tracking-tight text-slate-900"
+                >
+                  Poliklinika Petrović i Vukosav
+                </h2>
+                <p
+                  class="mt-4 text-[22px] font-semibold uppercase tracking-[0.28em] text-blue-700"
+                >
+                  Trg Francuske Republike 12 · Zagreb
+                </p>
+              </div>
+
+              <div class="rounded-[24px] bg-blue-50 px-8 py-5 text-right">
+                <div
+                  class="text-[16px] font-bold uppercase tracking-[0.28em] text-blue-700"
+                >
+                  Kontakt
+                </div>
+                <div
+                  class="mt-2 text-[44px] font-semibold leading-none text-slate-900"
+                >
+                  01 3776 996
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <main
+            class="relative flex-1 rounded-[34px] border border-white/80 bg-white/88 px-10 py-8 shadow-soft overflow-hidden"
+          >
+            <!-- PAGE 1 -->
+            <section class="page active h-full flex-col" id="page-0">
+              <div class="mb-6">
+                <div
+                  class="inline-flex items-center gap-3 rounded-full bg-blue-50 px-5 py-3 text-[18px] font-bold uppercase tracking-[0.24em] text-blue-700"
+                >
+                  <span class="h-3 w-3 rounded-full bg-blue-500"></span>
+                  Dijagnostika
+                </div>
+
+                <h1
+                  class="mt-5 text-[70px] font-light leading-[1.02] tracking-tight text-slate-900"
+                >
+                  Ultrazvuk i
+                  <span class="font-semibold text-blue-600">Color Doppler</span>
+                </h1>
+
+                <p class="mt-4 text-[28px] leading-relaxed text-slate-600">
+                  Obavljamo sljedeće ultrazvučne i Color Doppler pretrage:
+                </p>
+              </div>
+
+              <div class="grid flex-1 grid-cols-3 gap-5">
+                <div
+                  class="rounded-[26px] border border-sky-100 bg-gradient-to-br from-sky-50 to-white p-6"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-[30px]"
+                    >
+                      🩸
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[28px] font-semibold leading-tight text-slate-900"
+                      >
+                        Color Doppler krvnih žila vrata
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Pregled karotidnih i vertebralnih arterija.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-sky-100 bg-gradient-to-br from-sky-50 to-white p-6"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-[30px]"
+                    >
+                      🦵
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[28px] font-semibold leading-tight text-slate-900"
+                      >
+                        Color Doppler vena i arterija nogu
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Dijagnostika venske i arterijske cirkulacije donjih
+                        ekstremiteta.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-rose-100 bg-gradient-to-br from-rose-50 to-white p-6"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-rose-100 text-[30px]"
+                    >
+                      ❤️
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[28px] font-semibold leading-tight text-slate-900"
+                      >
+                        Ultrazvuk srca
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Ehokardiografski pregled srca i funkcije zalistaka.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-6"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-[30px]"
+                    >
+                      🔬
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[28px] font-semibold leading-tight text-slate-900"
+                      >
+                        Ultrazvuk dojki
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Pregled dojki i aksilarne regije.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-6"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-[30px]"
+                    >
+                      🫀
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[28px] font-semibold leading-tight text-slate-900"
+                      >
+                        Ultrazvuk abdomena
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Pregled jetre, žučnjaka, gušterače, slezene i bubrega.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-6"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-[30px]"
+                    >
+                      🦋
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[28px] font-semibold leading-tight text-slate-900"
+                      >
+                        Ultrazvuk štitnjače
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Pregled štitnjače za procjenu čvorova, cista i
+                        povećanja.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white p-6"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-indigo-100 text-[30px]"
+                    >
+                      🔭
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[28px] font-semibold leading-tight text-slate-900"
+                      >
+                        Ultrazvuk limfnih čvorova
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Pregled limfnih čvorova vrata, pazuha i prepona.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] bg-gradient-to-br from-blue-700 via-blue-600 to-sky-500 p-6 text-white"
+                >
+                  <div
+                    class="text-[16px] font-bold uppercase tracking-[0.24em] text-white/75"
+                  >
+                    Naručivanje
+                  </div>
+                  <div class="mt-5 space-y-3 text-[19px]">
+                    <div class="rounded-2xl bg-white/10 px-4 py-3">
+                      📞 <strong>01 3776 996</strong>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 px-4 py-3">
+                      🌐 <strong>petrovic-vukosav.hr</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-slate-200 bg-slate-50 p-6"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-slate-200 text-[30px]"
+                    >
+                      🏥
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[28px] font-semibold leading-tight text-slate-900"
+                      >
+                        Ultrazvučna dijagnostika
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Stručan pristup, moderna oprema i brza dostupnost
+                        termina za pregled bez čekanja.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- PAGE 2 -->
+            <section class="page h-full flex-col" id="page-1">
+              <div class="mb-8">
+                <div
+                  class="inline-flex items-center gap-3 rounded-full bg-rose-50 px-5 py-3 text-[18px] font-bold uppercase tracking-[0.24em] text-rose-700"
+                >
+                  <span class="h-3 w-3 rounded-full bg-rose-500"></span>
+                  Kardiologija
+                </div>
+
+                <h1
+                  class="mt-5 text-[70px] font-light leading-[1.02] tracking-tight text-slate-900"
+                >
+                  Kardiološki
+                  <span class="font-semibold text-rose-600">pregled</span>
+                </h1>
+
+                <p class="mt-4 text-[28px] leading-relaxed text-slate-600">
+                  U sklopu kardiološke obrade obavljamo sljedeće pretrage:
+                </p>
+              </div>
+
+              <div class="grid flex-1 grid-cols-3 gap-5">
+                <div
+                  class="rounded-[26px] border border-rose-100 bg-gradient-to-br from-rose-50 to-white p-7"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-rose-100 text-[30px]"
+                    >
+                      🩺
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[30px] font-semibold leading-tight text-slate-900"
+                      >
+                        Kardiološki pregled
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Specijalistički pregled srca i krvožilnog sustava uz
+                        procjenu tegoba i nalaza.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-red-100 bg-gradient-to-br from-red-50 to-white p-7"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-red-100 text-[30px]"
+                    >
+                      📈
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[30px] font-semibold leading-tight text-slate-900"
+                      >
+                        EKG
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Snimanje električne aktivnosti srca kao osnovna
+                        kardiološka dijagnostika.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-amber-100 bg-gradient-to-br from-amber-50 to-white p-7"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-[30px]"
+                    >
+                      🏃
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[30px] font-semibold leading-tight text-slate-900"
+                      >
+                        Ergometrija
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Test opterećenja za procjenu rada srca tijekom fizičke
+                        aktivnosti.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-pink-100 bg-gradient-to-br from-pink-50 to-white p-7"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-pink-100 text-[30px]"
+                    >
+                      💓
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[30px] font-semibold leading-tight text-slate-900"
+                      >
+                        24h Holter srca
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Cjelodnevno snimanje srčanog ritma radi otkrivanja
+                        aritmija i smetnji provođenja.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-7"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-[30px]"
+                    >
+                      🩹
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[30px] font-semibold leading-tight text-slate-900"
+                      >
+                        Holter tlaka
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        24-satno mjerenje krvnog tlaka za točniju procjenu
+                        vrijednosti kroz dan i noć.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-sky-100 bg-gradient-to-br from-sky-50 to-white p-7"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-[30px]"
+                    >
+                      ❤️
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[30px] font-semibold leading-tight text-slate-900"
+                      >
+                        Ultrazvuk srca
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Ehokardiografski pregled srčanih struktura, zalistaka i
+                        funkcije srca.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-slate-200 bg-slate-50 p-7 col-span-2"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-slate-200 text-[30px]"
+                    >
+                      🏥
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[30px] font-semibold leading-tight text-slate-900"
+                      >
+                        Kardiološka obrada na jednom mjestu
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-8 text-slate-600">
+                        Pregled, dijagnostika i praćenje kardioloških tegoba uz
+                        dostupne termine i individualan pristup pacijentu.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] bg-gradient-to-br from-rose-700 via-rose-600 to-orange-500 p-7 text-white"
+                >
+                  <div
+                    class="text-[16px] font-bold uppercase tracking-[0.24em] text-white/75"
+                  >
+                    Naručivanje
+                  </div>
+                  <div class="mt-5 space-y-3 text-[19px]">
+                    <div class="rounded-2xl bg-white/10 px-4 py-3">
+                      📞 <strong>01 3776 996</strong>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 px-4 py-3">
+                      🌐 <strong>petrovic-vukosav.hr</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="page h-full flex-col" id="page-2">
+              <div class="mb-8">
+                <div
+                  class="inline-flex items-center gap-3 rounded-full bg-violet-50 px-5 py-3 text-[18px] font-bold uppercase tracking-[0.24em] text-violet-700"
+                >
+                  <span class="h-3 w-3 rounded-full bg-violet-500"></span>
+                  Neurokirurgija
+                </div>
+
+                <h1
+                  class="mt-5 text-[70px] font-light leading-[1.02] tracking-tight text-slate-900"
+                >
+                  Neurokirurški
+                  <span class="font-semibold text-violet-600">pregled</span>
+                </h1>
+
+                <p class="mt-4 text-[28px] leading-relaxed text-slate-600">
+                  U sklopu neurokirurške obrade dostupne su sljedeće usluge:
+                </p>
+              </div>
+
+              <div class="grid flex-1 grid-cols-3 gap-5">
+                <div
+                  class="rounded-[26px] border border-violet-100 bg-gradient-to-br from-violet-50 to-white p-7"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-violet-100 text-[30px]"
+                    >
+                      🧠
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[30px] font-semibold leading-tight text-slate-900"
+                      >
+                        Pregled
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Specijalistički neurokirurški pregled uz procjenu
+                        tegoba, kliničkog statusa i nalaza.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white p-7"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-indigo-100 text-[30px]"
+                    >
+                      🖥️
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[30px] font-semibold leading-tight text-slate-900"
+                      >
+                        Očitavanje MR nalaza
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Stručno tumačenje MR nalaza uz objašnjenje promjena i
+                        preporuku daljnjeg liječenja.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-fuchsia-100 bg-gradient-to-br from-fuchsia-50 to-white p-7"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-fuchsia-100 text-[30px]"
+                    >
+                      💉
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[30px] font-semibold leading-tight text-slate-900"
+                      >
+                        Davanje blokade
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-7 text-slate-600">
+                        Primjena terapijske blokade prema indikaciji radi
+                        ublažavanja boli i smanjenja upale.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] border border-slate-200 bg-slate-50 p-7 col-span-2"
+                >
+                  <div class="flex items-start gap-4">
+                    <div
+                      class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-slate-200 text-[30px]"
+                    >
+                      🏥
+                    </div>
+                    <div>
+                      <h3
+                        class="text-[30px] font-semibold leading-tight text-slate-900"
+                      >
+                        Neurokirurška obrada na jednom mjestu
+                      </h3>
+                      <p class="mt-2 text-[20px] leading-8 text-slate-600">
+                        Pregled, analiza dokumentacije i plan daljnjeg
+                        postupanja uz individualan pristup i jasno objašnjenje
+                        nalaza.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="rounded-[26px] bg-gradient-to-br from-violet-700 via-fuchsia-600 to-purple-500 p-7 text-white"
+                >
+                  <div
+                    class="text-[16px] font-bold uppercase tracking-[0.24em] text-white/75"
+                  >
+                    Naručivanje
+                  </div>
+                  <h3 class="mt-3 text-[30px] font-semibold leading-tight">
+                    Neurokirurške usluge bez dugog čekanja
+                  </h3>
+                  <div class="mt-5 space-y-3 text-[19px]">
+                    <div class="rounded-2xl bg-white/10 px-4 py-3">
+                      📞 <strong>01 3776 996</strong>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 px-4 py-3">
+                      📍 <strong>Trg Francuske Republike 12, Zagreb</strong>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 px-4 py-3">
+                      🌐 <strong>petrovic-vukosav.hr</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <div class="absolute left-0 right-0 bottom-0 h-3 bg-slate-200/80">
+              <div
+                id="progressBar"
+                class="h-full bg-blue-500"
+                style="width: 0%"
+              ></div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const duration = 10000;
+      const tick = 50;
+      const pages = Array.from(document.querySelectorAll(".page"));
+      const progressBar = document.getElementById("progressBar");
+
+      let currentPage = 0;
+      let pageTimer = null;
+      let progressTimer = null;
+
+      function setProgressColor(index) {
+        if (index === 0) {
+          progressBar.className =
+            "h-full bg-gradient-to-r from-blue-600 via-sky-400 to-cyan-400";
+        } else {
+          progressBar.className =
+            "h-full bg-gradient-to-r from-rose-600 via-orange-400 to-amber-300";
+        }
+      }
+
+      function startProgress() {
+        clearInterval(progressTimer);
+
+        let elapsed = 0;
+        progressBar.style.width = "0%";
+
+        progressTimer = setInterval(() => {
+          elapsed += tick;
+          const percent = Math.min((elapsed / duration) * 100, 100);
+          progressBar.style.width = percent + "%";
+
+          if (percent >= 100) {
+            clearInterval(progressTimer);
+          }
+        }, tick);
+      }
+
+      function showPage(index) {
+        pages.forEach((page, i) => {
+          page.classList.toggle("active", i === index);
+        });
+
+        currentPage = index;
+        setProgressColor(index);
+        startProgress();
+      }
+
+      function nextPage() {
+        const next = (currentPage + 1) % pages.length;
+        showPage(next);
+      }
+
+      function startRotation() {
+        clearInterval(pageTimer);
+        pageTimer = setInterval(() => {
+          nextPage();
+        }, duration);
+      }
+
+      function fitStage() {
+        const stage = document.getElementById("stage");
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const baseWidth = 1920;
+        const baseHeight = 1080;
+
+        const scale = Math.min(
+          viewportWidth / baseWidth,
+          viewportHeight / baseHeight,
+        );
+
+        stage.style.transform = `scale(${scale})`;
+        stage.style.left = `${(viewportWidth - baseWidth * scale) / 2}px`;
+        stage.style.top = `${(viewportHeight - baseHeight * scale) / 2}px`;
+      }
+
+      window.addEventListener("load", () => {
+        fitStage();
+        showPage(0);
+        startRotation();
+      });
+
+      window.addEventListener("resize", fitStage);
+    </script>
+  </body>
+</html>
