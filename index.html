@@ -786,6 +786,7 @@
               class="page h-full flex-col"
               id="page-4"
               data-hide-header
+              data-duration="15000"
               style="font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif"
             >
               <div class="mb-8 flex items-start justify-between gap-10">
@@ -798,10 +799,10 @@
                   </div>
 
                   <h1
-                    class="mt-5 text-[70px] font-light leading-[1.02] tracking-tight text-slate-900"
+                    class="mt-5 text-[56px] font-light leading-[1.02] tracking-tight text-slate-900"
                   >
-                    Tražiš ili iznajmljuješ
-                    <span class="font-bold text-blue-600">stan?</span>
+                    Tražiš, prodaješ ili iznajmljuješ
+                    <span class="font-bold text-blue-600">nekretninu?</span>
                   </h1>
 
                   <p class="mt-4 text-[28px] leading-relaxed text-slate-600">
@@ -983,7 +984,12 @@
         progressBar.className = progressColors[index % progressColors.length];
       }
 
-      function startProgress() {
+      // Trajanje slajda: data-duration (ms) ili zadano trajanje.
+      function pageDuration(index) {
+        return Number(pages[index].dataset.duration) || duration;
+      }
+
+      function startProgress(pageMs) {
         clearInterval(progressTimer);
 
         let elapsed = 0;
@@ -991,7 +997,7 @@
 
         progressTimer = setInterval(() => {
           elapsed += tick;
-          const percent = Math.min((elapsed / duration) * 100, 100);
+          const percent = Math.min((elapsed / pageMs) * 100, 100);
           progressBar.style.width = percent + "%";
 
           if (percent >= 100) {
@@ -1011,19 +1017,17 @@
 
         currentPage = index;
         setProgressColor(index);
-        startProgress();
+
+        const pageMs = pageDuration(index);
+        startProgress(pageMs);
+
+        clearTimeout(pageTimer);
+        pageTimer = setTimeout(nextPage, pageMs);
       }
 
       function nextPage() {
         const next = (currentPage + 1) % pages.length;
         showPage(next);
-      }
-
-      function startRotation() {
-        clearInterval(pageTimer);
-        pageTimer = setInterval(() => {
-          nextPage();
-        }, duration);
       }
 
       function fitStage() {
@@ -1046,7 +1050,6 @@
       window.addEventListener("load", () => {
         fitStage();
         showPage(0);
-        startRotation();
       });
 
       window.addEventListener("resize", fitStage);
